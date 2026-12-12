@@ -1,0 +1,957 @@
+/* ================================================================
+   F1 HUB — Drivers Page: Combined Styles
+   Self-contained with design tokens, nav, footer, base reset.
+   Merged: drivers.css + drivers-upgrade.css
+   ================================================================ */
+:root {
+  --f1-red: #E10600;
+  --bg-primary: #0D0D0D;
+  --text-primary: #E8E6E1;
+  --silver: #C0C0B8;
+  --border-subtle: rgba(255,255,255,0.08);
+  --font-f1: 'Orbitron','Bebas Neue',sans-serif;
+  --font-body: 'Inter',-apple-system,sans-serif;
+  --nav-height: 60px;
+  --container-padding: 2rem;
+  --transition-normal: 0.35s ease;
+  --surface-color: rgba(22,22,22,0.75);
+  --border-color: rgba(255,255,255,0.06);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg-primary);color:var(--text-primary);font-family:var(--font-body);line-height:1.6;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1400px;margin:0 auto;padding:0 var(--container-padding)}
+
+/* ── Navbar ── */
+
+.nav-container{width:100%;max-width:1400px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:0.6rem;font-family:var(--font-f1);font-size:1.25rem;font-weight:700;color:var(--text-primary);letter-spacing:2px}
+.nav-logo .f1-red{color:var(--f1-red)}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-links a{font-size:0.82rem;font-weight:500;color:var(--silver);text-transform:uppercase;letter-spacing:1px;transition:color 0.2s;position:relative}
+.nav-links a:hover,.nav-links a.active{color:var(--f1-red)}
+.nav-links a.active::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--f1-red);border-radius:1px}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav-toggle span{width:24px;height:2px;background:var(--text-primary);border-radius:2px}
+
+/* ── Footer ── */
+.global-footer{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 2rem;border-top:1px solid var(--border-subtle);font-size:0.8rem;color:var(--silver);background:rgba(13,13,13,0.8);flex-wrap:wrap;gap:1rem;position:relative;z-index:2}
+.footer-right{display:flex;gap:1.25rem;flex-wrap:wrap}
+.footer-right a{color:var(--silver);transition:color 0.2s}
+.footer-right a:hover{color:var(--f1-red)}
+
+/* ── Main padding ── */
+#app{padding-top:var(--nav-height)}
+.scroll-section{opacity:1;transform:none}
+
+/* ── Responsive Nav ── */
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:var(--nav-height);left:0;right:0;flex-direction:column;background:rgba(13,13,13,0.97);backdrop-filter:blur(14px);padding:1.5rem 2rem;gap:1rem;border-bottom:1px solid var(--border-subtle)}
+  .nav-links.open{display:flex}
+  .nav-toggle{display:flex}
+  .global-footer{flex-direction:column;text-align:center}
+}
+/* Drivers Module - Editorial Luxury */
+.horizontal-scroll-wrapper {
+  width: 100%;
+  padding: 0 var(--container-padding);
+  margin-top: 2rem;
+}
+
+.horizontal-scroll-container {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  padding-bottom: 2rem;
+  scroll-behavior: smooth;
+  /* Hide scrollbar for cleaner look */
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.horizontal-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Driver Card */
+.driver-card-editorial {
+  flex: 0 0 350px; /* Fixed width */
+  height: 480px; /* Tall 3:4 ratio */
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+}
+
+.driver-card-editorial:hover {
+  transform: translateY(-6px);
+  border-color: var(--silver);
+}
+
+.driver-watermark {
+  position: absolute;
+  top: 10%;
+  right: -10%;
+  font-family: var(--font-f1);
+  font-size: 18rem;
+  line-height: 1;
+  color: rgba(255,255,255,0.05);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.driver-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: top center;
+  filter: grayscale(100%) contrast(1.2) brightness(0.7);
+  mix-blend-mode: luminosity;
+  z-index: 2;
+  transition: filter var(--transition-normal);
+}
+
+.driver-card-editorial:hover .driver-image {
+  filter: grayscale(80%) contrast(1.1) brightness(0.9);
+}
+
+.driver-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 2rem;
+  z-index: 3;
+  background: linear-gradient(to top, rgba(13,13,13,1) 0%, transparent 100%);
+  transition: transform var(--transition-normal);
+}
+
+.driver-card-editorial:hover .driver-info {
+  transform: translateY(-60px); /* Move up to make room for stats */
+}
+
+.driver-team-tag {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--silver);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.driver-name-huge {
+  font-family: var(--font-f1);
+  font-size: 3.5rem;
+  line-height: 0.9;
+  color: var(--text-primary);
+}
+
+.driver-name-huge span {
+  color: var(--silver);
+}
+
+/* Slide Up Stats */
+.driver-stats-slide {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: var(--f1-red);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 4;
+  transform: translateY(100%);
+  transition: transform var(--transition-normal);
+}
+
+.driver-card-editorial:hover .driver-stats-slide {
+  transform: translateY(0);
+}
+
+.stat-item {
+  text-align: center;
+  color: #FFF;
+}
+
+.stat-item span {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  opacity: 0.8;
+}
+
+.stat-item strong {
+  font-family: var(--font-f1);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .horizontal-scroll-container {
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+  
+  .driver-card-editorial {
+    width: 100%;
+    flex: none;
+    height: 400px;
+  }
+}
+
+/* ================================================================
+   DRIVERS-UPGRADE.CSS — Premium Drivers Page Upgrade Layer
+   ================================================================ */
+
+/* UPGRADE 1 — Cinematic Hero Banner */
+.drivers-hero {
+  height: 45vh;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0.3), #0D0D0D),
+    url('https://images.unsplash.com/photo-1541773367336-d3c4a3fee3b8?w=1920&q=80') center/cover no-repeat;
+  display: flex;
+  align-items: flex-end;
+  padding: 3rem 4rem;
+  border-bottom: 2px solid #E8002D;
+  position: relative;
+}
+
+.drivers-hero-content {
+  max-width: 1600px;
+  width: 100%;
+}
+
+.drivers-hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4rem, 8vw, 5rem);
+  color: #E8E6E1;
+  letter-spacing: 4px;
+  margin-bottom: 0.5rem;
+  line-height: 0.9;
+}
+
+.drivers-hero-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #C0C0B8;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.driver-count-badge {
+  background: #E8002D;
+  color: #fff;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* UPGRADE 6 — Filter Bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid #222;
+  margin-bottom: 2rem;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid #333;
+  color: #999;
+  padding: 0.5rem 1.2rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filter-btn:hover {
+  border-color: #E8002D;
+  color: #E8E6E1;
+}
+
+.filter-btn.active {
+  background: #E8002D;
+  border-color: #E8002D;
+  color: #fff;
+}
+
+/* UPGRADE 2 & 3 — Driver Cards Grid */
+.drivers-grid-premium {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding-bottom: 4rem;
+}
+
+.driver-card-premium {
+  position: relative;
+  background-size: cover;
+  background-position: top center;
+  overflow: hidden;
+  height: 480px;
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.2, 1, 0.3, 1), box-shadow 0.4s ease, opacity 0.5s ease;
+  will-change: transform, opacity;
+  border-top: 3px solid var(--team-color, #333);
+}
+
+.driver-card-premium.filtered-out {
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+
+.driver-card-premium::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(0,0,0,0.95) 0%,
+    rgba(0,0,0,0.4) 50%,
+    rgba(0,0,0,0.1) 100%);
+  z-index: 1;
+  transition: opacity 0.3s ease;
+}
+
+.driver-card-premium:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(232,0,45,0.2);
+}
+
+/* UPGRADE 9 — Nationality Flag */
+.driver-flag {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.4rem;
+  z-index: 2;
+  background: rgba(0,0,0,0.5);
+  padding: 4px 10px;
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.driver-flag .country-code {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: #ccc;
+}
+
+/* Card Number Watermark */
+.driver-number-watermark {
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 10rem;
+  color: rgba(255,255,255,0.06);
+  z-index: 2;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Card Bottom Info */
+.driver-card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem;
+  z-index: 2;
+}
+
+.driver-team-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--team-color, #C0C0B8);
+  margin-bottom: 0.3rem;
+}
+
+.driver-card-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: #E8E6E1;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.driver-card-name span {
+  display: block;
+  font-size: 2.8rem;
+}
+
+.driver-points-badge {
+  display: inline-block;
+  margin-top: 0.8rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #E8002D;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* UPGRADE 5 — Hover Reveal Panel */
+.driver-hover-panel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(13,13,13,0.96);
+  border-top: 2px solid var(--team-color, #E8002D);
+  padding: 1.5rem;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 3;
+}
+
+.driver-card-premium:hover .driver-hover-panel {
+  transform: translateY(0);
+}
+
+.hover-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.hover-stat {
+  text-align: center;
+}
+
+.hover-stat .label {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #888;
+  margin-bottom: 4px;
+}
+
+.hover-stat .value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  color: #E8E6E1;
+}
+
+.hover-driver-bio {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  color: #999;
+  line-height: 1.6;
+  border-top: 1px solid #2a2a2a;
+  padding-top: 0.8rem;
+}
+
+/* Points percentage bar */
+.points-bar-bg {
+  width: 100%;
+  height: 3px;
+  background: #222;
+  margin-top: 0.8rem;
+  overflow: hidden;
+}
+
+.points-bar-fill {
+  height: 100%;
+  background: var(--team-color, #E8002D);
+  transition: width 0.8s ease-out;
+}
+
+/* UPGRADE 7 — Championship Standings Bar Chart */
+.championship-section {
+  padding: 4rem 0;
+  border-top: 1px solid #222;
+}
+
+.championship-section h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: #E8E6E1;
+  margin-bottom: 2rem;
+  letter-spacing: 3px;
+  position: relative;
+  display: inline-block;
+}
+
+.championship-section h2::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: #E8002D;
+}
+
+.standings-bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.standings-row {
+  display: grid;
+  grid-template-columns: 50px 140px 1fr 80px;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+.standings-pos {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  color: #666;
+  text-align: center;
+}
+
+.standings-pos.top3 {
+  color: #E8002D;
+}
+
+.standings-driver-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #E8E6E1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.standings-bar-wrapper {
+  height: 24px;
+  background: #161616;
+  position: relative;
+  overflow: hidden;
+}
+
+.standings-bar {
+  height: 100%;
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.standings-pts {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem;
+  color: #C0C0B8;
+  text-align: right;
+}
+
+/* UPGRADE 8 — Driver Detail Modal */
+.driver-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0,0,0,0.92);
+  backdrop-filter: blur(16px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  overflow-y: auto;
+}
+
+.driver-modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-close {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 2001;
+  background: none;
+  border: 1px solid #444;
+  color: #fff;
+  width: 50px;
+  height: 50px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  border-color: #E8002D;
+}
+
+.modal-image-side {
+  background-size: cover;
+  background-position: top center;
+  min-height: 100vh;
+}
+
+.modal-info-side {
+  padding: 5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.modal-driver-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 6rem;
+  color: rgba(232,0,45,0.15);
+  line-height: 1;
+  margin-bottom: -1rem;
+}
+
+.modal-driver-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: #E8E6E1;
+  letter-spacing: 3px;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.modal-driver-team {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--team-color, #C0C0B8);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 3rem;
+}
+
+.modal-section-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: #666;
+  margin: 2rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.modal-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.modal-stat {
+  text-align: center;
+}
+
+.modal-stat .val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  color: #E8002D;
+}
+
+.modal-stat .lbl {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #888;
+}
+
+.modal-bio {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #999;
+  line-height: 1.8;
+  margin-top: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .driver-modal-overlay {
+    grid-template-columns: 1fr;
+  }
+  .modal-image-side {
+    min-height: 40vh;
+  }
+  .drivers-hero {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .drivers-grid-premium {
+    grid-template-columns: 1fr 1fr;
+  }
+  .driver-card-premium {
+    height: 380px;
+  }
+  .standings-row {
+    grid-template-columns: 30px 100px 1fr 60px;
+  }
+  .filter-bar {
+    gap: 0.3rem;
+  }
+  .filter-btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .drivers-grid-premium {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+/* Absolute Uniform Navbar Styles */
+/* === ABSOLUTE UNIFORM NAVBAR === */
+#global-navbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 80px !important;
+    background: rgba(10, 10, 12, 0.98) !important;
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    display: flex !important;
+    align-items: center !important;
+    z-index: 99999 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+#global-navbar .nav-container {
+    width: 100% !important;
+    max-width: 1600px !important;
+    height: 100% !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 0 5% !important;
+    margin: 0 auto !important;
+}
+
+#global-navbar .nav-logo {
+    font-family: 'Orbitron', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 1.6rem !important;
+    text-decoration: none !important;
+    color: #ffffff !important;
+    letter-spacing: 2px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+#global-navbar .f1-red {
+    color: #E8002D !important;
+    margin-right: 4px !important;
+}
+
+#global-navbar .nav-links {
+    display: flex !important;
+    gap: 2.5rem !important;
+    align-items: center !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#global-navbar .nav-links a {
+    font-family: 'Inter', sans-serif !important;
+    text-decoration: none !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 2px !important;
+    transition: all 0.3s ease !important;
+    padding: 28px 0 !important;
+    border-bottom: 3px solid transparent !important;
+}
+
+#global-navbar .nav-links a:hover {
+    color: #ffffff !important;
+}
+
+#global-navbar .nav-links a.active {
+    color: #ffffff !important;
+    border-bottom-color: #E8002D !important;
+}
+
+body {
+    padding-top: 80px !important;
+}
+
+/* === LOADING SCREEN (SPEEDOMETER) === */
+.loading-screen {
+    position: fixed !important;
+    inset: 0 !important;
+    background-color: #0A0A0C !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    z-index: 1000000 !important;
+    transition: opacity 0.6s ease, visibility 0.6s !important;
+}
+
+.loading-screen.hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+.loader {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 1.5rem !important;
+}
+
+.speedometer {
+    position: relative !important;
+    width: 150px !important;
+    height: 75px !important;
+    overflow: hidden !important;
+}
+
+.speed-dial {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 150px !important;
+    height: 150px !important;
+    border-radius: 50% !important;
+    background: conic-gradient(
+        from -90deg at 50% 50%,
+        rgba(255, 255, 255, 0.1) 0deg,
+        rgba(255, 255, 255, 0.1) 130deg,
+        #E8002D 130deg,
+        #E8002D 180deg,
+        transparent 180deg
+    ) !important;
+    mask-image: radial-gradient(circle, transparent 55px, black 56px) !important;
+    -webkit-mask-image: radial-gradient(circle, transparent 55px, black 56px) !important;
+}
+
+.speed-needle {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 50% !important;
+    width: 4px !important;
+    height: 65px !important;
+    background: linear-gradient(to top, #fff 70%, #E8002D 70%) !important;
+    transform-origin: bottom center !important;
+    border-radius: 2px 2px 0 0 !important;
+    z-index: 1 !important;
+    animation: rev-standard 2s cubic-bezier(0.25, 1, 0.5, 1) infinite alternate !important;
+}
+
+.speed-center {
+    position: absolute !important;
+    bottom: -10px !important;
+    left: 50% !important;
+    width: 20px !important;
+    height: 20px !important;
+    background-color: #E8002D !important;
+    border-radius: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 2 !important;
+    border: 4px solid #0A0A0C !important;
+}
+
+.loader-text {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 4px !important;
+    color: #fff !important;
+    text-transform: uppercase !important;
+}
+
+.loader-subtext {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.9rem !important;
+    color: rgba(255,255,255,0.5) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 2px !important;
+}
+
+@keyframes rev-standard {
+    0% { transform: translateX(-50%) rotate(-90deg); }
+    100% { transform: translateX(-50%) rotate(90deg); }
+}
+
+
+
+/* === GLOBAL FOOTER === */
+.global-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 5%;
+    background: #0A0A0C;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    z-index: 1000;
+    margin-top: 3rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.footer-left {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+}
+
+.footer-right {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.footer-right a {
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.footer-right a:hover {
+    color: #fff;
+}

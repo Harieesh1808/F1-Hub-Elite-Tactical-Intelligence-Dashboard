@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1 HUB - Strategy War Room</title>
+  <meta name="description" content="Elite F1 tactical intelligence platform — tire strategies, pit stop analysis, driver skill matrices, championship projections.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Sticky Navbar -->
+                <nav id="global-navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-logo" aria-label="F1 Hub Home">
+        <img src="../assets/brand/f1-logo.svg" alt="F1" style="height: 0.8em; vertical-align: middle; margin-right: 8px;"><span>HUB</span>
+      </a>
+      <div class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a href="../dashboard/dashboard.html" >Dashboard</a>
+        <a href="../drivers/drivers.html" >Drivers</a>
+        <a href="../teams/teams.html" >Teams</a>
+        <a href="../circuit_explorer/index.html" >Tracks</a>
+        <a href="../strategy/strategy.html" class="active">Strategy</a>
+        <a href="../stats/stats.html" >Stats</a>
+        <a href="../calendar/index.html" >Calendar</a>
+        <a href="../fan_zone/fanzone.html" >Fan Zone</a>
+        <a href="../contact_us/contact.html" >Contact</a>
+      </div>
+    </div>
+  </nav>
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+      <div class="loader">
+          <div class="speedometer">
+              <div class="speed-dial"></div>
+              <div class="speed-needle"></div>
+              <div class="speed-center"></div>
+          </div>
+          <div class="loader-text">STRATEGY WAR ROOM</div>
+          <div class="loader-subtext">CALCULATING SCENARIOS...</div>
+      </div>
+  </div>
+  <script>
+    window.addEventListener('load', function() {
+        const ls = document.getElementById('loading-screen');
+        if (ls) {
+            ls.classList.add('hidden');
+            setTimeout(function() {
+                if (ls.parentNode) ls.remove();
+            }, 600);
+        }
+    });
+  </script>
+  
+
+  <!-- Cinematic Strategy Hero -->
+  <div class="strat-hero" id="strat-hero">
+    <div class="strat-hero-bg"></div>
+    <div class="strat-hero-overlay"></div>
+    <div class="strat-hero-content">
+      <div class="strat-live-badge">
+        <span class="strat-live-dot"></span>
+        TACTICAL INTELLIGENCE
+      </div>
+      <h1 class="strat-hero-title" id="strat-hero-title">
+        <span class="strat-word">Strategy</span>
+        <span class="strat-word">War</span>
+        <span class="strat-word">Room</span>
+      </h1>
+      <div class="strat-hero-stats" id="strat-hero-stats"></div>
+    </div>
+  </div>
+
+  <div id="app">
+    <section id="strategy"></section>
+  </div>
+
+    <footer class="global-footer">
+    <div class="footer-left">F1 HUB &copy; 2026 <span style="color: #E8002D; margin: 0 10px;">|</span> ELITE TACTICAL INTELLIGENCE</div>
+    <div class="footer-right">
+      <a href="../index.html">Home</a>
+      <a href="../dashboard/dashboard.html">Dashboard</a>
+      <a href="../drivers/drivers.html">Drivers</a>
+      <a href="../teams/teams.html">Teams</a>
+      <a href="../circuit_explorer/index.html">Tracks</a>
+      <a href="../strategy/strategy.html">Strategy</a>
+      <a href="../stats/stats.html">Stats</a>
+      <a href="../calendar/index.html">Calendar</a>
+      <a href="../fan_zone/fanzone.html">Fan Zone</a>
+      <a href="../contact_us/contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+

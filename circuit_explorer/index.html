@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Race Tracks Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&family=Orbitron:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Sticky Navbar -->
+    <nav id="global-navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo" aria-label="F1 Hub Home">
+                <img src="../assets/brand/f1-logo.svg" alt="F1" style="height: 0.8em; vertical-align: middle; margin-right: 8px;"><span>HUB</span>
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="../dashboard/dashboard.html">Dashboard</a>
+                <a href="../drivers/drivers.html">Drivers</a>
+                <a href="../teams/teams.html">Teams</a>
+                <a href="../circuit_explorer/index.html" class="active">Tracks</a>
+                <a href="../strategy/strategy.html">Strategy</a>
+                <a href="../stats/stats.html">Stats</a>
+                <a href="../calendar/index.html">Calendar</a>
+                <a href="../fan_zone/fanzone.html">Fan Zone</a>
+                <a href="../contact_us/contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader">
+            <div class="speedometer">
+                <div class="speed-dial"></div>
+                <div class="speed-needle"></div>
+                <div class="speed-center"></div>
+            </div>
+            <div class="loader-text">CIRCUIT EXPLORER</div>
+            <div class="loader-subtext">INITIALIZING TRACK DATA...</div>
+        </div>
+    </div>
+
+    <!-- SVG Noise Filter -->
+    <svg class="noise-filter" xmlns="http://www.w3.org/2000/svg">
+        <filter id="noise">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch" />
+            <feColorMatrix type="matrix" values="1 0 0 0 0, 0 1 0 0 0, 0 0 1 0 0, 0 0 0 0.05 0" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#noise)" />
+    </svg>
+
+    <main>
+        <section class="hero-map">
+            <div class="map-container">
+                <div class="world-map-wrapper">
+                    <img src="world-map.svg" class="world-map-bg">
+                    <svg viewBox="0 0 1000 400" class="world-map-pins" id="world-map-svg">
+                        <!-- Dynamic pins will be injected here -->
+                    </svg>
+                </div>
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title">RACE TRACKS<br>EXPLORER</h1>
+                <p class="hero-subtitle">SELECT A CIRCUIT TO VIEW DETAILS</p>
+            </div>
+        </section>
+
+        <!-- Track Detail Panel -->
+        <section class="track-panel" id="track-panel">
+            <div class="track-bg"
+                style="background-image: url('file:///home/shyam/.gemini/antigravity/brain/fa86981a-988b-40e7-b0ce-a92c6df13be8/dark_track_photography_1777805066759.png');">
+            </div>
+
+            <div class="track-watermark" id="track-watermark">MONZA</div>
+
+            <div class="track-content">
+                <div class="track-info">
+                    <h2 class="track-name" id="track-name">AUTODROMO NAZIONALE MONZA</h2>
+                    <div class="track-stats-container">
+                        <div class="track-stats">
+                            <div class="stat-group">
+                                <span class="stat-label">LAP RECORD</span>
+                                <span class="stat-value" id="track-record">1:21.046</span>
+                            </div>
+                            <div class="stat-group">
+                                <span class="stat-label">LAPS</span>
+                                <span class="stat-value count-up" id="track-laps" data-target="53">0</span>
+                            </div>
+                            <div class="stat-group">
+                                <span class="stat-label">CORNERS</span>
+                                <span class="stat-value count-up" id="track-corners" data-target="11">0</span>
+                            </div>
+                        </div>
+                        <div class="track-stats">
+                            <div class="stat-group">
+                                <span class="stat-label">LAST WINNER</span>
+                                <span class="stat-value text-value" id="track-winner">-</span>
+                            </div>
+                            <div class="stat-group">
+                                <span class="stat-label">TEAM</span>
+                                <span class="stat-value text-value" id="track-team">-</span>
+                            </div>
+                            <div class="stat-group">
+                                <span class="stat-label">FASTEST LAP</span>
+                                <span class="stat-value text-value" id="track-fastest-lap">-</span>
+                            </div>
+                            <div class="stat-group">
+                                <span class="stat-label">LAP TIME</span>
+                                <span class="stat-value text-value" id="track-fastest-lap-time">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="track-svg-container" id="track-svg-container">
+                    <!-- SVG will be injected by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Hover Tooltip -->
+    <div class="pin-tooltip" id="pin-tooltip">
+        <h3 class="tooltip-title" id="tooltip-title"></h3>
+        <div class="tooltip-stats">
+            <span id="tooltip-record"></span>
+        </div>
+        <div class="tooltip-svg-container" id="tooltip-svg-container"></div>
+    </div>
+
+    <script src="tracks-data.js?v=2"></script>
+    <script src="app.js?v=2"></script>
+  <footer class="global-footer">
+    <div class="footer-left">F1 HUB &copy; 2026 <span style="color: #E8002D; margin: 0 10px;">|</span> ELITE TACTICAL INTELLIGENCE</div>
+    <div class="footer-right">
+      <a href="../index.html">Home</a>
+      <a href="../dashboard/dashboard.html">Dashboard</a>
+      <a href="../drivers/drivers.html">Drivers</a>
+      <a href="../teams/teams.html">Teams</a>
+      <a href="../circuit_explorer/index.html">Tracks</a>
+      <a href="../strategy/strategy.html">Strategy</a>
+      <a href="../stats/stats.html">Stats</a>
+      <a href="../calendar/index.html">Calendar</a>
+      <a href="../fan_zone/fanzone.html">Fan Zone</a>
+      <a href="../contact_us/contact.html">Contact</a>
+    </div>
+  </footer>
+</body>
+
+</html>

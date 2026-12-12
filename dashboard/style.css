@@ -1,0 +1,2098 @@
+/* ================================================================
+   F1 HUB — Dashboard: Combined Styles
+   Merged from dashboard.css + dashboard-effects.css
+   Self-contained with design tokens, nav, footer, base reset.
+   ================================================================ */
+
+/* ── Design Tokens ── */
+:root {
+  --f1-red: #E10600;
+  --f1-red-glow: rgba(225, 6, 0, 0.35);
+  --bg-primary: #0F0F0F;
+  --bg-secondary: #161616;
+  --bg-card: rgba(22, 22, 22, 0.75);
+  --text-primary: #F0F0F0;
+  --text-secondary: #C0C0B8;
+  --silver: #C0C0B8;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --font-f1: 'Orbitron', 'Bebas Neue', sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --nav-height: 60px;
+  --container-padding: 2rem;
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.35s ease;
+}
+
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ── Sticky Navbar ── */
+
+
+.nav-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-f1);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 2px;
+}
+
+.nav-logo .f1-red {
+  color: var(--f1-red);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color var(--transition-fast);
+  position: relative;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--f1-red);
+}
+
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--f1-red);
+  border-radius: 1px;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.nav-toggle span {
+  width: 24px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: var(--transition-fast);
+}
+
+/* ── Footer ── */
+.global-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  background: rgba(15, 15, 15, 0.8);
+  flex-wrap: wrap;
+  gap: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-right {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.footer-right a {
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.footer-right a:hover {
+  color: var(--f1-red);
+}
+
+/* ── Main Content ── */
+#main-content {
+  padding-top: 0;
+}
+
+/* ── Responsive Nav ── */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: rgba(15, 15, 15, 0.97);
+    backdrop-filter: blur(14px);
+    padding: 1.5rem 2rem;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .global-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* ── Dashboard Layout & Components (from dashboard.css) ── */
+/* ================================================================
+   DASHBOARD.CSS — Premium F1 Command Center Layout & Components
+   Dashboard-page only. Does NOT affect other pages.
+   ================================================================ */
+
+/* ── Dashboard Main Container ── */
+.dash-main {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 3rem var(--container-padding);
+  position: relative;
+}
+
+/* ── Full-Page Video Background ── */
+.dash-video-bg-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background: #050508;
+}
+
+.dash-video-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.3) brightness(0.15) blur(1px);
+  transform: scale(1.05);
+}
+
+.dash-animated-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+  /* overlay on top of video */
+}
+
+/* Racing light streaks — simulate motion */
+.racing-streak {
+  position: absolute;
+  height: 1px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: racingStreak 4s linear infinite;
+}
+
+.racing-streak.s1 {
+  top: 15%;
+  left: -20%;
+  width: 25%;
+  background: linear-gradient(90deg, transparent, rgba(232, 0, 45, 0.5), transparent);
+  animation-delay: 0s;
+  animation-duration: 3.5s;
+}
+
+.racing-streak.s2 {
+  top: 35%;
+  left: -15%;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, rgba(39, 244, 210, 0.3), transparent);
+  animation-delay: 0.8s;
+  animation-duration: 4s;
+}
+
+.racing-streak.s3 {
+  top: 55%;
+  left: -25%;
+  width: 20%;
+  background: linear-gradient(90deg, transparent, rgba(255, 165, 0, 0.35), transparent);
+  animation-delay: 1.5s;
+  animation-duration: 3s;
+}
+
+.racing-streak.s4 {
+  top: 72%;
+  left: -10%;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(232, 0, 45, 0.25), transparent);
+  animation-delay: 2.2s;
+  animation-duration: 4.5s;
+}
+
+.racing-streak.s5 {
+  top: 25%;
+  left: -30%;
+  width: 15%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation-delay: 3s;
+  animation-duration: 2.5s;
+}
+
+.racing-streak.s6 {
+  top: 48%;
+  left: -20%;
+  width: 22%;
+  background: linear-gradient(90deg, transparent, rgba(123, 31, 162, 0.3), transparent);
+  animation-delay: 1.2s;
+  animation-duration: 3.8s;
+}
+
+.racing-streak.s7 {
+  top: 82%;
+  left: -15%;
+  width: 28%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(39, 244, 210, 0.2), transparent);
+  animation-delay: 2.5s;
+  animation-duration: 3.2s;
+}
+
+.racing-streak.s8 {
+  top: 8%;
+  left: -20%;
+  width: 18%;
+  background: linear-gradient(90deg, transparent, rgba(232, 0, 45, 0.15), transparent);
+  animation-delay: 0.5s;
+  animation-duration: 5s;
+}
+
+.racing-particles {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(255, 255, 255, 0.15), transparent),
+    radial-gradient(1px 1px at 30% 60%, rgba(232, 0, 45, 0.2), transparent),
+    radial-gradient(1px 1px at 50% 35%, rgba(255, 255, 255, 0.1), transparent),
+    radial-gradient(1px 1px at 70% 80%, rgba(39, 244, 210, 0.15), transparent),
+    radial-gradient(1px 1px at 90% 15%, rgba(255, 255, 255, 0.12), transparent),
+    radial-gradient(1px 1px at 25% 85%, rgba(232, 0, 45, 0.1), transparent),
+    radial-gradient(1.5px 1.5px at 60% 45%, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 85% 50%, rgba(123, 31, 162, 0.15), transparent);
+  animation: particleDrift 15s linear infinite;
+}
+
+@keyframes racingStreak {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 0.6;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(150vw);
+  }
+}
+
+@keyframes particleDrift {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-15px) translateY(8px);
+  }
+
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+}
+
+.dash-video-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(232, 0, 45, 0.04), transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(39, 244, 210, 0.03), transparent 50%),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.1), rgba(10, 10, 10, 0.5));
+}
+
+/* ── Dashboard Background Overlay Layers ── */
+.dash-bg-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.dash-bg-layer-1 {
+  display: none;
+}
+
+.dash-bg-layer-2 {
+  background:
+    repeating-linear-gradient(0deg,
+      transparent,
+      transparent 60px,
+      rgba(255, 255, 255, 0.008) 60px,
+      rgba(255, 255, 255, 0.008) 61px);
+}
+
+/* ── Dashboard Hero (Animated) ── */
+.dash-hero {
+  position: relative;
+  height: 60vh;
+  min-height: 450px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 4rem var(--container-padding);
+}
+
+.dash-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  filter: saturate(0.5) brightness(0.4);
+  transform: scale(1.05);
+}
+
+.dash-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.2) 0%, rgba(10, 10, 10, 0.85) 85%, #0a0a0a 100%),
+    radial-gradient(ellipse at 30% 50%, rgba(232, 0, 45, 0.08), transparent 70%);
+}
+
+.dash-hero-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding-bottom: 3rem;
+}
+
+.dash-live-badge {
+  margin-bottom: 1.2rem;
+}
+
+.dash-hero-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  color: #fff;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  border-left: 4px solid var(--f1-red);
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.dash-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.5rem 1.2rem;
+  background: rgba(232, 0, 45, 0.15);
+  border: 1px solid rgba(232, 0, 45, 0.4);
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #ff3333;
+}
+
+.dash-live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #E8002D;
+}
+
+.dash-watermark {
+  position: absolute;
+  bottom: 15%;
+  right: 5%;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(120px, 18vw, 220px);
+  color: rgba(255, 255, 255, 0.04);
+  letter-spacing: 15px;
+  text-transform: uppercase;
+  z-index: 2;
+  pointer-events: none;
+  line-height: 0.85;
+  user-select: none;
+}
+
+/* ── Dashboard Grid ── */
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Glassmorphism Card Base ── */
+.dash-card {
+  position: relative;
+  background: rgba(22, 22, 22, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 2px solid rgba(232, 0, 45, 0.4);
+  padding: 1.8rem;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.dash-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at top left, rgba(232, 0, 45, 0.03), transparent 60%);
+  pointer-events: none;
+}
+
+.dash-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dash-card-header h3 {
+  font-family: var(--font-f1);
+  font-size: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin: 0;
+}
+
+/* ── Grid Spans ── */
+.dash-card.span-8 {
+  grid-column: span 8;
+}
+
+.dash-card.span-6 {
+  grid-column: span 6;
+}
+
+.dash-card.span-4 {
+  grid-column: span 4;
+}
+
+.dash-card.span-3 {
+  grid-column: span 3;
+}
+
+.dash-card.span-12 {
+  grid-column: span 12;
+}
+
+/* ── Race Control — Flag Indicators ── */
+.race-flags {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.flag-indicator {
+  padding: 0.6rem 1.2rem;
+  font-family: var(--font-f1);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.3);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Green hover */
+.flag-indicator.flag-green:hover {
+  background: rgba(57, 181, 74, 0.12);
+  border-color: rgba(57, 181, 74, 0.5);
+  color: #39B54A;
+}
+
+/* Yellow hover */
+.flag-indicator.flag-yellow:hover {
+  background: rgba(240, 196, 0, 0.12);
+  border-color: rgba(240, 196, 0, 0.5);
+  color: #F0C400;
+}
+
+/* Red hover */
+.flag-indicator.flag-red:hover {
+  background: rgba(232, 0, 45, 0.12);
+  border-color: rgba(232, 0, 45, 0.5);
+  color: #E8002D;
+}
+
+/* Safety Car hover — Peacock Green */
+.flag-indicator.flag-sc:hover {
+  background: rgba(0, 137, 123, 0.12);
+  border-color: rgba(0, 137, 123, 0.5);
+  color: #00897B;
+}
+
+/* VSC hover — Violet */
+.flag-indicator.flag-vsc:hover {
+  background: rgba(123, 31, 162, 0.12);
+  border-color: rgba(123, 31, 162, 0.5);
+  color: #7B1FA2;
+}
+
+.flag-indicator.active {
+  color: #fff;
+  font-weight: 700;
+}
+
+.flag-indicator.selected {
+  outline: 2px solid rgba(255, 255, 255, 0.2);
+  outline-offset: 2px;
+}
+
+.flag-indicator.flag-green.active,
+.flag-indicator.flag-green.selected {
+  background: rgba(57, 181, 74, 0.18);
+  border-color: #39B54A;
+  box-shadow: 0 0 25px rgba(57, 181, 74, 0.2);
+  color: #fff;
+}
+
+.flag-indicator.flag-yellow.active,
+.flag-indicator.flag-yellow.selected {
+  background: rgba(240, 196, 0, 0.18);
+  border-color: #F0C400;
+  box-shadow: 0 0 25px rgba(240, 196, 0, 0.2);
+  color: #F0C400;
+}
+
+.flag-indicator.flag-red.active,
+.flag-indicator.flag-red.selected {
+  background: rgba(232, 0, 45, 0.18);
+  border-color: #E8002D;
+  box-shadow: 0 0 25px rgba(232, 0, 45, 0.2);
+  color: #fff;
+}
+
+/* Safety Car — Peacock Green */
+.flag-indicator.flag-sc.active,
+.flag-indicator.flag-sc.selected {
+  background: rgba(0, 137, 123, 0.2);
+  border-color: #00897B;
+  box-shadow: 0 0 25px rgba(0, 137, 123, 0.25);
+  color: #4DB6AC;
+}
+
+/* VSC — Violet */
+.flag-indicator.flag-vsc.active,
+.flag-indicator.flag-vsc.selected {
+  background: rgba(123, 31, 162, 0.2);
+  border-color: #7B1FA2;
+  box-shadow: 0 0 25px rgba(123, 31, 162, 0.25);
+  color: #CE93D8;
+}
+
+/* ── Flag Details Panel ── */
+.flag-details-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1), margin-top 0.4s ease;
+  margin-top: 0;
+}
+
+.flag-details-panel.open {
+  max-height: 300px;
+  margin-top: 1.2rem;
+}
+
+.flag-details-inner {
+  padding: 1.2rem 0 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.flag-detail-header {
+  padding-left: 1rem;
+  margin-bottom: 1rem;
+}
+
+.flag-detail-header h4 {
+  font-family: var(--font-f1);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0 0 0.4rem 0;
+}
+
+.flag-detail-header p {
+  font-size: 0.8rem;
+  color: var(--silver);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.flag-detail-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.flag-stat {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  transition: all 0.3s ease;
+}
+
+.flag-stat:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.flag-stat-label {
+  font-size: 0.6rem;
+  color: var(--silver);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.flag-stat-value {
+  font-family: var(--font-f1);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+/* ── Standings Table ── */
+.standings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+}
+
+.standings-table th {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  color: var(--silver);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.standings-table td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.standings-table .driver-row {
+  transition: background 0.25s ease, border-color 0.25s ease;
+  border-left: 3px solid transparent;
+}
+
+.standings-table .driver-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-left-color: var(--f1-red);
+}
+
+.pos {
+  font-family: var(--font-f1);
+  font-size: 1.1rem;
+  width: 40px;
+  color: var(--silver);
+}
+
+.driver-row:nth-child(1) .pos,
+.driver-row:nth-child(2) .pos,
+.driver-row:nth-child(3) .pos {
+  color: var(--f1-red);
+}
+
+.dash-driver-info {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  position: relative;
+}
+
+.driver-color {
+  display: inline-block;
+  width: 3px;
+  height: 1.4rem;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.dash-driver-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.dash-driver-name:hover {
+  color: var(--f1-red);
+}
+
+.dash-driver-number {
+  color: rgba(255, 255, 255, 0.25);
+  font-family: var(--font-f1);
+  font-size: 0.85rem;
+}
+
+.gap {
+  color: var(--silver);
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+}
+
+.points {
+  font-family: var(--font-f1);
+  font-size: 1.1rem;
+  color: var(--f1-red);
+  text-align: right;
+}
+
+/* ── Driver Tooltip Popup (pops UPWARD) ── */
+.driver-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50px;
+  z-index: 50;
+  width: 220px;
+  margin-bottom: 8px;
+  background: rgba(18, 18, 18, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-8px) scale(0.96);
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(232, 0, 45, 0.05);
+  overflow: hidden;
+}
+
+.driver-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 2px solid;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.tooltip-number {
+  font-family: var(--font-f1);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.tooltip-name {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+.tooltip-body {
+  padding: 0.6rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--silver);
+}
+
+.tooltip-row span:last-child {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tooltip-pts {
+  color: var(--f1-red) !important;
+  font-family: var(--font-f1);
+}
+
+/* ── Constructor Bar Chart ── */
+.constructor-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.constructor-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.constructor-label {
+  width: 55px;
+  font-family: var(--font-f1);
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  color: var(--silver);
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.constructor-bar-track {
+  flex: 1;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.constructor-bar-fill {
+  height: 100%;
+  width: 0;
+  position: relative;
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.constructor-bar-fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.constructor-pts {
+  width: 45px;
+  font-family: var(--font-f1);
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ── Constructor Extra V2: Championships then Donut ── */
+.constructor-extra-v2 {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.constructor-donut-wrap-lg {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 0;
+}
+
+.constructor-donut-wrap-lg .constructor-donut {
+  width: 240px;
+  height: 240px;
+}
+
+.constructor-donut {
+  filter: drop-shadow(0 0 15px rgba(232, 0, 45, 0.15)) drop-shadow(0 0 30px rgba(39, 244, 210, 0.1));
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.constructor-donut:hover {
+  transform: scale(1.08) rotate(2deg);
+  filter: drop-shadow(0 0 20px rgba(232, 0, 45, 0.25)) drop-shadow(0 0 40px rgba(39, 244, 210, 0.15));
+}
+
+.constructor-wins-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.cw-title {
+  font-family: var(--font-f1);
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-bottom: 0.4rem;
+}
+
+.cw-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  padding: 0.25rem 0;
+}
+
+.cw-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cw-name {
+  color: var(--silver);
+  font-family: var(--font-f1);
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  flex: 1;
+}
+
+.cw-val {
+  font-family: var(--font-f1);
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* ── Enhanced Telemetry ── */
+.telemetry-controls {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.telem-btn {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.6rem;
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--silver);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.telem-btn:hover {
+  border-color: rgba(232, 0, 45, 0.4);
+  color: #fff;
+  transform: none;
+  box-shadow: none;
+}
+
+.telem-btn.active {
+  background: rgba(232, 0, 45, 0.15);
+  border-color: var(--f1-red);
+  color: #fff;
+}
+
+.telem-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.telem-stat {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  transition: all 0.3s ease;
+}
+
+.telem-stat:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(232, 0, 45, 0.2);
+}
+
+.telem-stat-label {
+  font-size: 0.55rem;
+  color: var(--silver);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.telem-stat-value {
+  font-family: var(--font-f1);
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+}
+
+.telem-stat-value.telem-highlight {
+  color: var(--f1-red);
+}
+
+.telem-stat-unit {
+  font-size: 0.55rem;
+  color: rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+
+.telem-y-axis {
+  position: absolute;
+  left: -30px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5px 0;
+}
+
+.telem-y-axis span {
+  font-size: 0.5rem;
+  color: rgba(255, 255, 255, 0.25);
+  font-family: var(--font-f1);
+}
+
+.telem-x-axis {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 10px 0 10px;
+}
+
+.telem-x-axis span {
+  font-size: 0.5rem;
+  color: rgba(255, 255, 255, 0.25);
+  font-family: var(--font-f1);
+}
+
+.telemetry-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.telemetry-grid-line {
+  stroke: rgba(255, 255, 255, 0.04);
+  stroke-width: 1;
+}
+
+.telem-grid-v {
+  stroke: rgba(255, 255, 255, 0.025);
+  stroke-dasharray: 4 4;
+}
+
+.telemetry-path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.5s ease;
+}
+
+.telemetry-path.speed {
+  stroke: var(--f1-red);
+  filter: drop-shadow(0 0 6px rgba(232, 0, 45, 0.4));
+}
+
+.telemetry-path.throttle {
+  stroke: var(--team-mercedes);
+  filter: drop-shadow(0 0 6px rgba(39, 244, 210, 0.4));
+}
+
+.telemetry-path.brake {
+  stroke: #FFA500;
+  filter: drop-shadow(0 0 6px rgba(255, 165, 0, 0.4));
+}
+
+.telemetry-area {
+  transition: opacity 0.5s ease;
+}
+
+.telem-dot {
+  filter: drop-shadow(0 0 8px rgba(232, 0, 45, 0.6));
+  transition: fill 0.3s ease, opacity 0.3s ease;
+}
+
+.telemetry-legend {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.8rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  color: var(--silver);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* ── Weather Cards ── */
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem;
+}
+
+.weather-item {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  transition: all 0.3s ease;
+}
+
+.weather-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(232, 0, 45, 0.2);
+}
+
+.weather-item .icon {
+  font-size: 1.5rem;
+}
+
+.weather-item .value {
+  font-family: var(--font-f1);
+  font-size: 1.4rem;
+  color: var(--text-primary);
+}
+
+.weather-item .label {
+  font-size: 0.65rem;
+  color: var(--silver);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ── Session Info (wide) ── */
+.session-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.session-info-wide {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.session-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.session-stat .stat-label {
+  font-size: 0.65rem;
+  color: var(--silver);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.session-stat .stat-value {
+  font-family: var(--font-f1);
+  font-size: 1.3rem;
+  color: var(--text-primary);
+}
+
+.session-stat .stat-value.highlight {
+  color: var(--f1-red);
+}
+
+/* ── Sort Button ── */
+.dash-sort-btn {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.7rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--silver);
+  cursor: pointer;
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.dash-sort-btn:hover {
+  border-color: var(--f1-red);
+  color: #fff;
+  background: rgba(232, 0, 45, 0.1);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+/* ── Section Divider ── */
+.dash-section-divider {
+  grid-column: span 12;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.dash-section-divider h2 {
+  font-family: var(--font-f1);
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--silver);
+  white-space: nowrap;
+}
+
+.dash-section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgba(232, 0, 45, 0.3), transparent);
+}
+
+/* ── Carbon Fiber Pattern ── */
+.dash-card.carbon-bg::before {
+  background:
+    radial-gradient(ellipse at top left, rgba(232, 0, 45, 0.03), transparent 60%),
+    repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255, 255, 255, 0.008) 2px, rgba(255, 255, 255, 0.008) 4px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1200px) {
+  .dash-card.span-8 {
+    grid-column: span 12;
+  }
+
+  .dash-card.span-4 {
+    grid-column: span 12;
+  }
+
+  .dash-card.span-6 {
+    grid-column: span 12;
+  }
+
+  .dash-card.span-3 {
+    grid-column: span 6;
+  }
+
+  .session-info-wide {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .telem-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .flag-detail-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dash-hero {
+    height: 45vh;
+    min-height: 350px;
+  }
+
+  .dash-hero-title {
+    font-size: 2rem;
+  }
+
+  .dash-watermark {
+    font-size: 80px;
+  }
+
+  .dash-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .dash-card.span-8,
+  .dash-card.span-6,
+  .dash-card.span-4,
+  .dash-card.span-3,
+  .dash-card.span-12 {
+    grid-column: span 1;
+  }
+
+  .weather-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .session-info-wide {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .constructor-label {
+    width: 40px;
+    font-size: 0.55rem;
+  }
+
+  .telemetry-controls {
+    flex-wrap: wrap;
+  }
+
+  .telem-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .flag-detail-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .telem-y-axis {
+    left: -20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dash-hero {
+    height: 40vh;
+    min-height: 300px;
+    padding: 2rem 1rem;
+  }
+
+  .dash-main {
+    padding: 1.5rem 1rem;
+  }
+
+  .dash-card {
+    padding: 1.2rem;
+  }
+
+  .session-info-wide {
+    grid-template-columns: 1fr;
+  }
+
+  .telem-stats-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ── Dashboard Effects & Animations (from dashboard-effects.css) ── */
+/* ================================================================
+   DASHBOARD-EFFECTS.CSS — Animations, Keyframes & GPU Layer
+   Dashboard-only effects. Does NOT affect other pages.
+   ================================================================ */
+
+/* ── Team Color Accent Variables ── */
+:root {
+  --team-redbull: #3671C6;
+  --team-mercedes: #27F4D2;
+  --team-ferrari: #E8002D;
+  --team-mclaren: #FF8000;
+  --team-astonmartin: #229971;
+  --team-alpine: #FF87BC;
+  --team-williams: #64C4FF;
+  --team-vcarb: #6692FF;
+  --team-haas: #B6BABD;
+  --team-audi: #F50537;
+  --team-cadillac: #FFB81C;
+}
+
+/* ── Keyframe: Pulse Glow (LIVE Indicator) ── */
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(232, 0, 45, 0.6);
+    transform: scale(1);
+  }
+
+  50% {
+    box-shadow: 0 0 20px 8px rgba(232, 0, 45, 0.3);
+    transform: scale(1.15);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 0, 45, 0);
+    transform: scale(1);
+  }
+}
+
+/* ── Keyframe: Fade + Slide Up (Card Entrance) ── */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Keyframe: Fade + Slide Right ── */
+@keyframes fadeSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ── Keyframe: Watermark Drift ── */
+@keyframes watermarkDrift {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  30% {
+    opacity: 0.04;
+  }
+
+  100% {
+    opacity: 0.04;
+    transform: translateX(0);
+  }
+}
+
+/* ── Keyframe: Bar Grow (Constructor Chart) ── */
+@keyframes barGrow {
+  from {
+    width: 0%;
+  }
+
+  to {
+    width: var(--bar-width, 0%);
+  }
+}
+
+/* ── Keyframe: Chart Draw (SVG Line) ── */
+@keyframes chartDraw {
+  from {
+    stroke-dashoffset: var(--path-length, 1000);
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ── Keyframe: Row Entrance ── */
+@keyframes rowEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ── Keyframe: Tire Compound Pulse ── */
+@keyframes tirePulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--tire-color, rgba(225, 6, 0, 0.5));
+  }
+
+  50% {
+    box-shadow: 0 0 15px 5px var(--tire-color, rgba(225, 6, 0, 0.3));
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 var(--tire-color, rgba(225, 6, 0, 0));
+  }
+}
+
+/* ── Keyframe: Number Count-Up Shimmer ── */
+@keyframes countShimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* ── Keyframe: Flag Wave ── */
+@keyframes flagWave {
+
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+
+  50% {
+    transform: scaleX(1.02);
+  }
+}
+
+/* ── Keyframe: Glow Breathe ── */
+@keyframes glowBreathe {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(232, 0, 45, 0.05);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(232, 0, 45, 0.12);
+  }
+}
+
+/* ── Keyframe: Subtle Float ── */
+@keyframes subtleFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* ── Keyframe: Scanline ── */
+@keyframes scanline {
+  0% {
+    top: -2px;
+  }
+
+  100% {
+    top: 100%;
+  }
+}
+
+/* ── Keyframe: Grid Fade ── */
+@keyframes gridFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0.03;
+  }
+}
+
+/* ── GPU Acceleration ── */
+.dash-card,
+.dash-hero-bg,
+.dash-watermark,
+.constructor-bar-fill,
+.telemetry-path,
+.race-cal-card {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* ── Staggered Card Entrances ── */
+.dash-card.animate-in {
+  animation: fadeSlideUp 0.6s ease-out forwards;
+}
+
+.dash-card:nth-child(1).animate-in {
+  animation-delay: 0.0s;
+}
+
+.dash-card:nth-child(2).animate-in {
+  animation-delay: 0.1s;
+}
+
+.dash-card:nth-child(3).animate-in {
+  animation-delay: 0.15s;
+}
+
+.dash-card:nth-child(4).animate-in {
+  animation-delay: 0.2s;
+}
+
+.dash-card:nth-child(5).animate-in {
+  animation-delay: 0.25s;
+}
+
+.dash-card:nth-child(6).animate-in {
+  animation-delay: 0.3s;
+}
+
+.dash-card:nth-child(7).animate-in {
+  animation-delay: 0.35s;
+}
+
+.dash-card:nth-child(8).animate-in {
+  animation-delay: 0.4s;
+}
+
+/* ── Row Stagger ── */
+.driver-row.animate-row {
+  animation: rowEnter 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+/* Generate stagger delays for up to 22 drivers */
+.driver-row:nth-child(1).animate-row {
+  animation-delay: 0.05s;
+}
+
+.driver-row:nth-child(2).animate-row {
+  animation-delay: 0.1s;
+}
+
+.driver-row:nth-child(3).animate-row {
+  animation-delay: 0.15s;
+}
+
+.driver-row:nth-child(4).animate-row {
+  animation-delay: 0.2s;
+}
+
+.driver-row:nth-child(5).animate-row {
+  animation-delay: 0.25s;
+}
+
+.driver-row:nth-child(6).animate-row {
+  animation-delay: 0.3s;
+}
+
+.driver-row:nth-child(7).animate-row {
+  animation-delay: 0.35s;
+}
+
+.driver-row:nth-child(8).animate-row {
+  animation-delay: 0.4s;
+}
+
+.driver-row:nth-child(9).animate-row {
+  animation-delay: 0.45s;
+}
+
+.driver-row:nth-child(10).animate-row {
+  animation-delay: 0.5s;
+}
+
+.driver-row:nth-child(11).animate-row {
+  animation-delay: 0.52s;
+}
+
+.driver-row:nth-child(12).animate-row {
+  animation-delay: 0.54s;
+}
+
+.driver-row:nth-child(13).animate-row {
+  animation-delay: 0.56s;
+}
+
+.driver-row:nth-child(14).animate-row {
+  animation-delay: 0.58s;
+}
+
+.driver-row:nth-child(15).animate-row {
+  animation-delay: 0.60s;
+}
+
+.driver-row:nth-child(16).animate-row {
+  animation-delay: 0.62s;
+}
+
+.driver-row:nth-child(17).animate-row {
+  animation-delay: 0.64s;
+}
+
+.driver-row:nth-child(18).animate-row {
+  animation-delay: 0.66s;
+}
+
+.driver-row:nth-child(19).animate-row {
+  animation-delay: 0.68s;
+}
+
+.driver-row:nth-child(20).animate-row {
+  animation-delay: 0.70s;
+}
+
+.driver-row:nth-child(21).animate-row {
+  animation-delay: 0.72s;
+}
+
+.driver-row:nth-child(22).animate-row {
+  animation-delay: 0.74s;
+}
+
+/* ── Constructor Bar Animation ── */
+.constructor-bar-fill.animate-bar {
+  animation: barGrow 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ── Telemetry Chart Draw ── */
+.telemetry-path.animate-draw {
+  animation: chartDraw 2s ease-out forwards;
+}
+
+/* ── Active Tire Pulse ── */
+.tire-compound.active {
+  animation: tirePulse 2s ease-in-out infinite;
+}
+
+/* ── LIVE Badge Pulse ── */
+.dash-live-dot {
+  animation: pulseGlow 1.8s ease-in-out infinite;
+}
+
+/* ── Watermark Animation ── */
+.dash-watermark {
+  animation: watermarkDrift 2s ease-out forwards;
+}
+
+/* ── Glassmorphism Hover Enhancement ── */
+.dash-card {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 0.35s ease,
+    -webkit-backdrop-filter 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.dash-card:hover {
+  transform: translateY(-4px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: var(--f1-red);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(232, 0, 45, 0.08);
+}
+
+/* ── Card Scanline Effect ── */
+.dash-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(232, 0, 45, 0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  top: 0;
+}
+
+.dash-card:hover::after {
+  opacity: 1;
+  animation: scanline 3s linear infinite;
+}
+
+/* ── Count-up Number Shimmer ── */
+.count-up-value.counting {
+  background: linear-gradient(90deg,
+      var(--f1-red) 0%,
+      #ff4444 40%,
+      #ffffff 50%,
+      #ff4444 60%,
+      var(--f1-red) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: countShimmer 1.5s ease-in-out;
+}
+
+/* ── Accessibility: Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .dash-hero-bg {
+    transform: none !important;
+  }
+
+  .dash-watermark {
+    opacity: 0.04 !important;
+    transform: none !important;
+  }
+}
+
+
+
+/* Absolute Uniform Navbar Styles */
+/* === ABSOLUTE UNIFORM NAVBAR === */
+#global-navbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 80px !important;
+    background: rgba(10, 10, 12, 0.98) !important;
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    display: flex !important;
+    align-items: center !important;
+    z-index: 99999 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+#global-navbar .nav-container {
+    width: 100% !important;
+    max-width: 1600px !important;
+    height: 100% !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 0 5% !important;
+    margin: 0 auto !important;
+}
+
+#global-navbar .nav-logo {
+    font-family: 'Orbitron', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 1.6rem !important;
+    text-decoration: none !important;
+    color: #ffffff !important;
+    letter-spacing: 2px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+#global-navbar .f1-red {
+    color: #E8002D !important;
+    margin-right: 4px !important;
+}
+
+#global-navbar .nav-links {
+    display: flex !important;
+    gap: 2.5rem !important;
+    align-items: center !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#global-navbar .nav-links a {
+    font-family: 'Inter', sans-serif !important;
+    text-decoration: none !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 2px !important;
+    transition: all 0.3s ease !important;
+    padding: 28px 0 !important;
+    border-bottom: 3px solid transparent !important;
+}
+
+#global-navbar .nav-links a:hover {
+    color: #ffffff !important;
+}
+
+#global-navbar .nav-links a.active {
+    color: #ffffff !important;
+    border-bottom-color: #E8002D !important;
+}
+
+body {
+    padding-top: 80px !important;
+}
+
+/* === LOADING SCREEN (SPEEDOMETER) === */
+.loading-screen {
+    position: fixed !important;
+    inset: 0 !important;
+    background-color: #0A0A0C !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    z-index: 1000000 !important;
+    transition: opacity 0.6s ease, visibility 0.6s !important;
+}
+
+.loading-screen.hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+.loader {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 1.5rem !important;
+}
+
+.speedometer {
+    position: relative !important;
+    width: 150px !important;
+    height: 75px !important;
+    overflow: hidden !important;
+}
+
+.speed-dial {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 150px !important;
+    height: 150px !important;
+    border-radius: 50% !important;
+    background: conic-gradient(
+        from -90deg at 50% 50%,
+        rgba(255, 255, 255, 0.1) 0deg,
+        rgba(255, 255, 255, 0.1) 130deg,
+        #E8002D 130deg,
+        #E8002D 180deg,
+        transparent 180deg
+    ) !important;
+    mask-image: radial-gradient(circle, transparent 55px, black 56px) !important;
+    -webkit-mask-image: radial-gradient(circle, transparent 55px, black 56px) !important;
+}
+
+.speed-needle {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 50% !important;
+    width: 4px !important;
+    height: 65px !important;
+    background: linear-gradient(to top, #fff 70%, #E8002D 70%) !important;
+    transform-origin: bottom center !important;
+    border-radius: 2px 2px 0 0 !important;
+    z-index: 1 !important;
+    animation: rev-standard 2s cubic-bezier(0.25, 1, 0.5, 1) infinite alternate !important;
+}
+
+.speed-center {
+    position: absolute !important;
+    bottom: -10px !important;
+    left: 50% !important;
+    width: 20px !important;
+    height: 20px !important;
+    background-color: #E8002D !important;
+    border-radius: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 2 !important;
+    border: 4px solid #0A0A0C !important;
+}
+
+.loader-text {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 4px !important;
+    color: #fff !important;
+    text-transform: uppercase !important;
+}
+
+.loader-subtext {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.9rem !important;
+    color: rgba(255,255,255,0.5) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 2px !important;
+}
+
+@keyframes rev-standard {
+    0% { transform: translateX(-50%) rotate(-90deg); }
+    100% { transform: translateX(-50%) rotate(90deg); }
+}
+

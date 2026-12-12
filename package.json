@@ -1,0 +1,28 @@
+{
+  "name": "f1-hub",
+  "version": "1.0.0",
+  "description": "F1 Hub — Elite Tactical Intelligence Dashboard",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.f1hub.app",
+    "productName": "F1 HUB",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "portable",
+      "icon": "assets/brand/f1-logo.svg"
+    }
+  },
+  "author": "F1 Hub Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^26.8.1"
+  }
+}

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F1 HUB — The Cinematic 2026 Experience</title>
+  <meta name="description" content="Welcome to F1 HUB. The ultimate destination for Formula 1 fans. Experience the 2026 season like never before.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+      <div class="loader">
+          <div class="speedometer">
+              <div class="speed-dial"></div>
+              <div class="speed-needle"></div>
+              <div class="speed-center"></div>
+          </div>
+          <div class="loader-text">F1 COMMAND CENTER</div>
+          <div class="loader-subtext">INITIALIZING ENGINE...</div>
+      </div>
+  </div>
+  <script>
+    window.addEventListener('load', function() {
+        const ls = document.getElementById('loading-screen');
+        if (ls) {
+            ls.classList.add('hidden');
+            setTimeout(function() {
+                if (ls.parentNode) ls.remove();
+            }, 600);
+        }
+    });
+  </script>
+
+  <!-- Cinematic Hero -->
+  <header class="hero-wrapper">
+    <video class="hero-video-bg" autoplay muted loop playsinline poster="assets/images/dashboard_hero_bg.png">
+      <source src="assets/video/F1 homepageVIDEO.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-logo"><img src="assets/brand/f1-logo.svg" alt="F1" style="height: 0.8em; vertical-align: middle; margin-right: 10px;"><span>HUB</span></h1>
+      <p class="hero-subtitle">THE 2026 COMMAND CENTER</p>
+      <a href="#explore" class="launch-btn">EXPLORE THE GRID</a>
+    </div>
+  </header>
+
+  <!-- News Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+
+  <!-- Explore Grid -->
+  <main class="modules-section" id="explore">
+    <div class="section-header">
+      <h2>SELECT YOUR STATION</h2>
+    </div>
+    
+    <div class="modules-grid">
+      <a href="dashboard/dashboard.html" class="module-card">
+        <div class="module-bg" style="background-image: url('assets/images/ferrari-f1.jpg')"></div>
+        <div class="module-overlay"></div>
+        <div class="module-content">
+          <h3>LIVE DASHBOARD</h3>
+          <p>Real-time telemetry, standings, and race control analytics.</p>
+          <div class="module-arrow">ENTER STATION →</div>
+        </div>
+      </a>
+
+      <a href="strategy/strategy.html" class="module-card">
+        <div class="module-bg" style="background-image: url('assets/images/dashboard_hero_bg.png')"></div>
+        <div class="module-overlay"></div>
+        <div class="module-content">
+          <h3>STRATEGY WAR ROOM</h3>
+          <p>Predict pit stops, tire degradation, and ERS deployment.</p>
+          <div class="module-arrow">ENTER STATION →</div>
+        </div>
+      </a>
+
+      <a href="fan_zone/fanzone.html" class="module-card">
+        <div class="module-bg" style="background-image: url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=800&q=80')"></div>
+        <div class="module-overlay"></div>
+        <div class="module-content">
+          <h3>FAN ZONE</h3>
+          <p>Reaction tests, trivia, and iconic radio moments.</p>
+          <div class="module-arrow">ENTER STATION →</div>
+        </div>
+      </a>
+
+      <a href="teams/teams.html" class="module-card">
+        <div class="module-bg" style="background-image: url('assets/images/pexels-ciro-palomba.jpg')"></div>
+        <div class="module-overlay"></div>
+        <div class="module-content">
+          <h3>CONSTRUCTORS</h3>
+          <p>Deep dive into the 11 teams of the 2026 grid.</p>
+          <div class="module-arrow">ENTER STATION →</div>
+        </div>
+      </a>
+
+      <a href="drivers/drivers.html" class="module-card">
+        <div class="module-bg" style="background-image: url('assets/images/f1-wallpaper.jpg')"></div>
+        <div class="module-overlay"></div>
+        <div class="module-content">
+          <h3>DRIVER PROFILES</h3>
+          <p>Stats, history, and achievements of the 22 fastest drivers.</p>
+          <div class="module-arrow">ENTER STATION →</div>
+        </div>
+      </a>
+
+      <a href="stats/stats.html" class="module-card">
+        <div class="module-bg" style="background-image: url('assets/images/f1-broadcast.jpg')"></div>
+        <div class="module-overlay"></div>
+        <div class="module-content">
+          <h3>ANALYTICS HUB</h3>
+          <p>Data-driven insights and championship progression.</p>
+          <div class="module-arrow">ENTER STATION →</div>
+        </div>
+      </a>
+
+      <a href="circuit_explorer/index.html" class="module-card">
+        <div class="module-bg" style="background-image: url('assets/images/71TOvgvLhfL.jpg')"></div>
+        <div class="module-overlay"></div>
+        <div class="module-content">
+          <h3>CIRCUIT EXPLORER</h3>
+          <p>Interactive 3D track maps and lap records.</p>
+          <div class="module-arrow">ENTER STATION →</div>
+        </div>
+      </a>
+
+      <a href="calendar/index.html" class="module-card">
+        <div class="module-bg" style="background-image: url('assets/images/f1-calendar.png')"></div>
+        <div class="module-overlay"></div>
+        <div class="module-content">
+          <h3>SEASON CALENDAR</h3>
+          <p>Schedule, results, and countdowns for the 2026 season.</p>
+          <div class="module-arrow">ENTER STATION →</div>
+        </div>
+      </a>
+
+      <a href="contact_us/contact.html" class="module-card">
+        <div class="module-bg" style="background-image: url('assets/images/DSC09458.webp')"></div>
+        <div class="module-overlay"></div>
+        <div class="module-content">
+          <h3>CONTACT US</h3>
+          <p>Get in touch, report issues, or join the pit crew.</p>
+          <div class="module-arrow">ENTER STATION →</div>
+        </div>
+      </a>
+    </div>
+  </main>
+
+    <footer class="global-footer">
+    <div class="footer-left">F1 HUB &copy; 2026 <span style="color: #E8002D; margin: 0 10px;">|</span> ELITE TACTICAL INTELLIGENCE</div>
+    <div class="footer-right">
+      <a href="index.html">Home</a>
+      <a href="dashboard/dashboard.html">Dashboard</a>
+      <a href="drivers/drivers.html">Drivers</a>
+      <a href="teams/teams.html">Teams</a>
+      <a href="circuit_explorer/index.html">Tracks</a>
+      <a href="strategy/strategy.html">Strategy</a>
+      <a href="stats/stats.html">Stats</a>
+      <a href="calendar/index.html">Calendar</a>
+      <a href="fan_zone/fanzone.html">Fan Zone</a>
+      <a href="contact_us/contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

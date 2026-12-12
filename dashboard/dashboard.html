@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1 HUB - Live Dashboard</title>
+  <meta name="description"
+    content="F1 Hub Live Dashboard — Real-time driver standings, constructor charts, telemetry, weather, and race control." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600;700&family=Bebas+Neue&display=swap"
+    rel="stylesheet">
+  <!-- Single combined stylesheet — no external dependencies -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Sticky Navbar -->
+  <nav id="global-navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-logo" aria-label="F1 Hub Home">
+        <img src="../assets/brand/f1-logo.svg" alt="F1" style="height: 0.8em; vertical-align: middle; margin-right: 8px;"><span>HUB</span>
+      </a>
+      <div class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a href="../dashboard/dashboard.html" class="active">Dashboard</a>
+        <a href="../drivers/drivers.html">Drivers</a>
+        <a href="../teams/teams.html">Teams</a>
+        <a href="../circuit_explorer/index.html">Tracks</a>
+        <a href="../strategy/strategy.html">Strategy</a>
+        <a href="../stats/stats.html">Stats</a>
+        <a href="../calendar/index.html">Calendar</a>
+        <a href="../fan_zone/fanzone.html">Fan Zone</a>
+        <a href="../contact_us/contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loader">
+      <div class="speedometer">
+        <div class="speed-dial"></div>
+        <div class="speed-needle"></div>
+        <div class="speed-center"></div>
+      </div>
+      <div class="loader-text">LIVE DASHBOARD</div>
+      <div class="loader-subtext">INITIALIZING ENGINE...</div>
+    </div>
+  </div>
+  <script>
+    window.addEventListener('load', function () {
+      const ls = document.getElementById('loading-screen');
+      if (ls) {
+        ls.classList.add('hidden');
+        setTimeout(function () {
+          if (ls.parentNode) ls.remove();
+        }, 6000);
+      }
+    });
+  </script>
+
+
+  <!-- Full-page Video Background -->
+  <div class="dash-video-bg-wrapper">
+    <video class="dash-video-bg" autoplay muted loop playsinline preload="auto">
+      <source src="race-bg.mp4" type="video/mp4">
+    </video>
+    <div class="dash-animated-bg">
+      <div class="racing-streak s1"></div>
+      <div class="racing-streak s2"></div>
+      <div class="racing-streak s3"></div>
+      <div class="racing-streak s4"></div>
+      <div class="racing-streak s5"></div>
+      <div class="racing-streak s6"></div>
+      <div class="racing-streak s7"></div>
+      <div class="racing-streak s8"></div>
+      <div class="racing-particles"></div>
+    </div>
+    <div class="dash-video-overlay"></div>
+  </div>
+
+  <!-- Cinematic Dashboard Hero -->
+  <div class="dash-hero">
+    <video class="dash-hero-video" autoplay muted loop playsinline preload="auto">
+      <source src="race-hero.mp4" type="video/mp4">
+    </video>
+    <div class="dash-hero-overlay"></div>
+    <div class="dash-watermark">COMMAND<br>CENTER</div>
+    <div class="dash-hero-content">
+      <div class="dash-live-badge">
+        <span class="dash-live-dot"></span>
+        LIVE SESSION
+      </div>
+      <h1 class="dash-hero-title">Live Dashboard</h1>
+    </div>
+  </div>
+
+  <div id="app">
+    <section id="dashboard" class="scroll-section sub-page-section"></section>
+  </div>
+
+    <footer class="global-footer">
+    <div class="footer-left">F1 HUB &copy; 2026 <span style="color: #E8002D; margin: 0 10px;">|</span> ELITE TACTICAL INTELLIGENCE</div>
+    <div class="footer-right">
+      <a href="../index.html">Home</a>
+      <a href="../dashboard/dashboard.html">Dashboard</a>
+      <a href="../drivers/drivers.html">Drivers</a>
+      <a href="../teams/teams.html">Teams</a>
+      <a href="../circuit_explorer/index.html">Tracks</a>
+      <a href="../strategy/strategy.html">Strategy</a>
+      <a href="../stats/stats.html">Stats</a>
+      <a href="../calendar/index.html">Calendar</a>
+      <a href="../fan_zone/fanzone.html">Fan Zone</a>
+      <a href="../contact_us/contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <!-- Single combined script — no module imports needed -->
+  <script src="app.js"></script>
+</body>
+
+</html>

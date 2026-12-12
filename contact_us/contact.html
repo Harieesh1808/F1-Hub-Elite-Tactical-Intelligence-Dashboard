@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1 HUB — Fan Registration</title>
+  <meta name="description" content="Register for the ultimate F1 fan experience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600;700&family=Bebas+Neue&display=swap"
+    rel="stylesheet">
+  <!-- Self-contained styles — no external dependencies -->
+  <link rel="stylesheet" href="contact.css">
+</head>
+
+<body>
+
+  <!-- Sticky Navbar -->
+                <nav id="global-navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-logo" aria-label="F1 Hub Home">
+        <img src="../assets/brand/f1-logo.svg" alt="F1" style="height: 0.8em; vertical-align: middle; margin-right: 8px;"><span>HUB</span>
+      </a>
+      <div class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a href="../dashboard/dashboard.html" >Dashboard</a>
+        <a href="../drivers/drivers.html" >Drivers</a>
+        <a href="../teams/teams.html" >Teams</a>
+        <a href="../circuit_explorer/index.html" >Tracks</a>
+        <a href="../strategy/strategy.html" >Strategy</a>
+        <a href="../stats/stats.html" >Stats</a>
+        <a href="../calendar/index.html" >Calendar</a>
+        <a href="../fan_zone/fanzone.html" >Fan Zone</a>
+        <a href="../contact_us/contact.html" class="active">Contact</a>
+      </div>
+    </div>
+  </nav>
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+      <div class="loader">
+          <div class="speedometer">
+              <div class="speed-dial"></div>
+              <div class="speed-needle"></div>
+              <div class="speed-center"></div>
+          </div>
+          <div class="loader-text">CONTACT HQ</div>
+          <div class="loader-subtext">ESTABLISHING CONNECTION...</div>
+      </div>
+  </div>
+  <script>
+    window.addEventListener('load', function() {
+        const ls = document.getElementById('loading-screen');
+        if (ls) {
+            ls.classList.add('hidden');
+            setTimeout(function() {
+                if (ls.parentNode) ls.remove();
+            }, 600);
+        }
+    });
+  </script>
+  
+
+  <main id="main-content" role="main">
+    <!-- Hero -->
+    <div class="contact-hero">
+      <div class="container">
+        <h1>JOIN THE GRID</h1>
+        <p class="hero-subtitle">REGISTER FOR THE ULTIMATE FAN EXPERIENCE</p>
+      </div>
+    </div>
+
+    <!-- CTA Button -->
+    <div id="register-intro-panel">
+      <button id="btn-show-register">CLICK HERE TO REGISTER</button>
+    </div>
+
+    <!-- Registration Form -->
+    <div class="form-container" id="registration-panel" style="display: none;">
+      <form id="f1-registration-form" novalidate>
+        <div class="form-grid">
+          <!-- Name -->
+          <div class="form-group">
+            <label for="reg-name">Full Name <span style="color: var(--f1-red);">*</span></label>
+            <input type="text" id="reg-name" name="name" required minlength="2" autocomplete="name"
+              placeholder="e.g. Charles Leclerc">
+            <div class="error-msg" id="err-name"></div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="reg-email">Email Address <span style="color: var(--f1-red);">*</span></label>
+            <input type="email" id="reg-email" name="email" required autocomplete="email" placeholder="you@example.com">
+            <div class="error-msg" id="err-email"></div>
+          </div>
+
+          <!-- Phone -->
+          <div class="form-group">
+            <label for="reg-phone">Phone Number <span style="color: var(--f1-red);">*</span></label>
+            <div class="phone-row">
+              <select id="country-code" name="country-code">
+                <option value="+91">IN +91</option>
+                <option value="+1">US +1</option>
+                <option value="+44">UK +44</option>
+                <option value="+61">AU +61</option>
+                <option value="+33">FR +33</option>
+                <option value="+49">DE +49</option>
+                <option value="+39">IT +39</option>
+              </select>
+              <input type="tel" id="reg-phone" name="phone" required pattern="^[0-9\s\-]{10,15}$" autocomplete="tel"
+                placeholder="Enter phone number">
+            </div>
+            <div class="error-msg" id="err-phone"></div>
+          </div>
+
+          <!-- Team -->
+          <div class="form-group">
+            <label for="reg-team">Favorite Team <span style="color: var(--f1-red);">*</span></label>
+            <select id="reg-team" name="team" required>
+              <option value="" disabled selected hidden>Select a constructor...</option>
+              <option value="mclaren">McLaren</option>
+              <option value="ferrari">Ferrari</option>
+              <option value="redbull">Red Bull Racing</option>
+              <option value="mercedes">Mercedes-AMG</option>
+              <option value="astonmartin">Aston Martin</option>
+              <option value="alpine">Alpine</option>
+              <option value="williams">Williams</option>
+              <option value="vcarb">Racing Bulls</option>
+              <option value="haas">Haas F1</option>
+              <option value="audi">Audi F1</option>
+              <option value="cadillac">Cadillac F1</option>
+            </select>
+            <div class="error-msg" id="err-team"></div>
+          </div>
+
+          <!-- Textarea -->
+          <div class="form-group full-width">
+            <label for="reg-experience">What are you looking forward to most in 2026?</label>
+            <textarea id="reg-experience" name="experience" rows="4" maxlength="500"
+              placeholder="Share your excitement..."></textarea>
+            <div class="char-count"><span id="char-current">0</span>/500</div>
+          </div>
+
+          <!-- Terms -->
+          <div class="form-group checkbox-group full-width">
+            <input type="checkbox" id="reg-terms" name="terms" required>
+            <label for="reg-terms">I agree to the Terms &amp; Conditions and acknowledge the Privacy
+              Policy.</label>
+            <div class="error-msg" id="err-terms" style="width:100%;"></div>
+          </div>
+
+          <!-- Submit -->
+          <div class="form-group full-width">
+            <button type="submit" class="submit-btn">SEND TRANSMISSION <span class="btn-arrow">&rsaquo;</span></button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Success State -->
+      <div id="form-success" style="display: none; flex-direction: column; align-items: center; text-align: center; padding: 3rem 1rem;">
+        <div class="success-icon">&#10003;</div>
+        <h3>REGISTRATION COMPLETE</h3>
+        <p>Welcome to the grid. Your details have been saved successfully.</p>
+        <p id="success-summary" style="margin-top:1rem; font-size:0.85rem; color:rgba(255,255,255,0.5); line-height:1.9;"></p>
+        <p id="success-file-path" style="margin-top:0.5rem; font-size:0.7rem; color:rgba(255,255,255,0.25); letter-spacing:0.5px; word-break:break-all;"></p>
+        <button id="btn-back-to-contact" class="submit-btn" style="margin-top:2rem; max-width:280px;">
+          &#8592; BACK TO CONTACT
+        </button>
+      </div>
+    </div>
+  </main>
+
+
+    <footer class="global-footer">
+    <div class="footer-left">F1 HUB &copy; 2026 <span style="color: #E8002D; margin: 0 10px;">|</span> ELITE TACTICAL INTELLIGENCE</div>
+    <div class="footer-right">
+      <a href="../index.html">Home</a>
+      <a href="../dashboard/dashboard.html">Dashboard</a>
+      <a href="../drivers/drivers.html">Drivers</a>
+      <a href="../teams/teams.html">Teams</a>
+      <a href="../circuit_explorer/index.html">Tracks</a>
+      <a href="../strategy/strategy.html">Strategy</a>
+      <a href="../stats/stats.html">Stats</a>
+      <a href="../calendar/index.html">Calendar</a>
+      <a href="../fan_zone/fanzone.html">Fan Zone</a>
+      <a href="../contact_us/contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    // Navigation toggle
+    const navToggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+    navToggle?.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+    // Show form
+    const btnShow = document.getElementById('btn-show-register');
+    const introPanel = document.getElementById('register-intro-panel');
+    const regPanel = document.getElementById('registration-panel');
+
+    btnShow.addEventListener('click', () => {
+      introPanel.style.display = 'none';
+      regPanel.style.display = 'block';
+      regPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Back button — resets and returns to intro panel
+    document.getElementById('btn-back-to-contact').addEventListener('click', () => {
+      document.getElementById('form-success').style.display = 'none';
+      const f = document.getElementById('f1-registration-form');
+      f.reset();
+      f.style.display = '';
+      document.querySelectorAll('.invalid, .valid').forEach(el => el.classList.remove('invalid', 'valid'));
+      document.querySelectorAll('.error-msg').forEach(el => el.textContent = '');
+      document.getElementById('char-current').textContent = '0';
+      introPanel.style.display = '';
+      regPanel.style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Character counter
+    const textarea = document.getElementById('reg-experience');
+    const charCurrent = document.getElementById('char-current');
+    textarea.addEventListener('input', () => charCurrent.textContent = textarea.value.length);
+
+    // Phone validation rules per country code
+    const phoneRules = {
+      '+91': { digits: 10, label: '10-digit Indian mobile number (e.g. 9876543210)' },
+      '+1':  { digits: 10, label: '10-digit US/CA number (e.g. 2025550123)' },
+      '+44': { digits: 10, label: '10-digit UK number (e.g. 7911123456)' },
+      '+61': { digits: 9,  label: '9-digit Australian number (e.g. 412345678)' },
+      '+33': { digits: 9,  label: '9-digit French number (e.g. 612345678)' },
+      '+49': { digits: 10, label: '10-digit German number (e.g. 1512345678)' },
+      '+39': { digits: 10, label: '10-digit Italian number (e.g. 3123456789)' }
+    };
+
+    function validatePhone(rawValue) {
+      const code = document.getElementById('country-code').value;
+      const digits = rawValue.replace(/\D/g, '');
+      const rule = phoneRules[code];
+      if (!rule) return '';
+      if (!digits.length) return 'Phone number is required.';
+      if (digits.length !== rule.digits) return 'Enter a valid ' + rule.label + '.';
+      return '';
+    }
+
+    // Form Validation fields
+    const form = document.getElementById('f1-registration-form');
+    const successEl = document.getElementById('form-success');
+
+    const fields = {
+      name:  { el: document.getElementById('reg-name'),  err: document.getElementById('err-name'),  validate: v => v.trim().length >= 2 ? '' : 'Name must be at least 2 characters.' },
+      email: { el: document.getElementById('reg-email'), err: document.getElementById('err-email'), validate: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Please enter a valid email address.' },
+      phone: { el: document.getElementById('reg-phone'), err: document.getElementById('err-phone'), validate: v => validatePhone(v) },
+      team:  { el: document.getElementById('reg-team'),  err: document.getElementById('err-team'),  validate: v => v ? '' : 'Please select your favourite constructor.' },
+      terms: { el: document.getElementById('reg-terms'), err: document.getElementById('err-terms'), validate: v => v ? '' : 'You must accept the terms & conditions.' }
+    };
+
+    const validateField = (field) => {
+      const val = field.el.type === 'checkbox' ? field.el.checked : field.el.value;
+      const msg = field.validate(val);
+      field.err.textContent = msg;
+      if (field.el.type !== 'checkbox') {
+        field.el.classList.toggle('invalid', !!msg);
+        field.el.classList.toggle('valid', !msg && String(val).trim() !== '');
+      }
+      return !msg;
+    };
+
+    // Re-validate phone whenever country code changes
+    document.getElementById('country-code').addEventListener('change', () => validateField(fields.phone));
+    Object.values(fields).forEach(f => f.el.addEventListener(f.el.type === 'checkbox' ? 'change' : 'blur', () => validateField(f)));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const valid = Object.values(fields).every(validateField);
+      if (valid) {
+        const countryCode = document.getElementById('country-code').value;
+        const teamSelect = fields.team.el;
+        const contactEntry = {
+          id: Date.now(),
+          name: fields.name.el.value.trim(),
+          email: fields.email.el.value.trim(),
+          phone: countryCode + ' ' + fields.phone.el.value.trim(),
+          team: teamSelect.options[teamSelect.selectedIndex].text,
+          experience: document.getElementById('reg-experience').value.trim(),
+          timestamp: new Date().toLocaleString()
+        };
+
+        // Save to LocalStorage
+        const submissions = JSON.parse(localStorage.getItem('f1_contacts') || '[]');
+        submissions.push(contactEntry);
+        localStorage.setItem('f1_contacts', JSON.stringify(submissions));
+
+        // Display full registration details in DevTools console
+        console.group('%c F1 HUB — NEW REGISTRATION ', 'background:#E8002D; color:#fff; font-weight:bold; font-size:13px; padding:2px 6px;');
+        console.log('%cName      %c' + contactEntry.name,      'color:#888; font-weight:600;', 'color:#fff;');
+        console.log('%cEmail     %c' + contactEntry.email,     'color:#888; font-weight:600;', 'color:#fff;');
+        console.log('%cPhone     %c' + contactEntry.phone,     'color:#888; font-weight:600;', 'color:#fff;');
+        console.log('%cTeam      %c' + contactEntry.team,      'color:#888; font-weight:600;', 'color:#fff;');
+        console.log('%cSaved at  %c' + contactEntry.timestamp, 'color:#888; font-weight:600;', 'color:#aaa;');
+        console.log('%cTotal submissions: ' + submissions.length, 'color:#00D2BE; font-weight:600;');
+        console.groupEnd();
+
+        // If running in Electron, also save to a JSON file on disk
+        if (window.electronAPI && window.electronAPI.saveRegistration) {
+          window.electronAPI.saveRegistration(contactEntry).then(result => {
+            if (result.ok) {
+              console.log('[F1 HUB] Also saved to file:', result.path);
+              const pathNote = document.getElementById('success-file-path');
+              if (pathNote) pathNote.textContent = 'File: ' + result.path;
+            }
+          });
+        }
+
+        // Show success with mini-summary
+        form.style.display = 'none';
+        document.getElementById('success-summary').innerHTML =
+          '<strong>' + contactEntry.name + '</strong><br>' +
+          contactEntry.email + '<br>' +
+          contactEntry.phone + '<br>' +
+          'Team: <strong>' + contactEntry.team + '</strong>';
+        successEl.style.display = 'flex';
+      }
+    });
+
+  </script>
+</body>
+</html>
+
+
+
+
+
+

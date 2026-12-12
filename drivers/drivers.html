@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1 HUB — Drivers</title>
+  <meta name="description" content="F1 Hub Drivers — Browse all 22 drivers on the 2026 Formula 1 grid with stats, bios, and championship standings." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Sticky Navbar -->
+                <nav id="global-navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-logo" aria-label="F1 Hub Home">
+        <img src="../assets/brand/f1-logo.svg" alt="F1" style="height: 0.8em; vertical-align: middle; margin-right: 8px;"><span>HUB</span>
+      </a>
+      <div class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a href="../dashboard/dashboard.html" >Dashboard</a>
+        <a href="../drivers/drivers.html" class="active">Drivers</a>
+        <a href="../teams/teams.html" >Teams</a>
+        <a href="../circuit_explorer/index.html" >Tracks</a>
+        <a href="../strategy/strategy.html" >Strategy</a>
+        <a href="../stats/stats.html" >Stats</a>
+        <a href="../calendar/index.html" >Calendar</a>
+        <a href="../fan_zone/fanzone.html" >Fan Zone</a>
+        <a href="../contact_us/contact.html" >Contact</a>
+      </div>
+    </div>
+  </nav>
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+      <div class="loader">
+          <div class="speedometer">
+              <div class="speed-dial"></div>
+              <div class="speed-needle"></div>
+              <div class="speed-center"></div>
+          </div>
+          <div class="loader-text">DRIVER PROFILES</div>
+          <div class="loader-subtext">INITIALIZING ENGINE...</div>
+      </div>
+  </div>
+  <script>
+    window.addEventListener('load', function() {
+        const ls = document.getElementById('loading-screen');
+        if (ls) {
+            ls.classList.add('hidden');
+            setTimeout(function() {
+                if (ls.parentNode) ls.remove();
+            }, 600);
+        }
+    });
+  </script>
+  
+
+  <div id="app">
+    <!-- Cinematic Hero -->
+    <div class="drivers-hero">
+      <div class="drivers-hero-content">
+        <h1>THE GRID</h1>
+        <div class="drivers-hero-sub">
+          2026 FORMULA 1 SEASON — 22 DRIVERS
+          <span class="driver-count-badge">22 ACTIVE</span>
+        </div>
+      </div>
+    </div>
+    <section id="drivers" class="scroll-section sub-page-section"></section>
+  </div>
+
+    <footer class="global-footer">
+    <div class="footer-left">F1 HUB &copy; 2026 <span style="color: #E8002D; margin: 0 10px;">|</span> ELITE TACTICAL INTELLIGENCE</div>
+    <div class="footer-right">
+      <a href="../index.html">Home</a>
+      <a href="../dashboard/dashboard.html">Dashboard</a>
+      <a href="../drivers/drivers.html">Drivers</a>
+      <a href="../teams/teams.html">Teams</a>
+      <a href="../circuit_explorer/index.html">Tracks</a>
+      <a href="../strategy/strategy.html">Strategy</a>
+      <a href="../stats/stats.html">Stats</a>
+      <a href="../calendar/index.html">Calendar</a>
+      <a href="../fan_zone/fanzone.html">Fan Zone</a>
+      <a href="../contact_us/contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
+
+
+
+
+
+

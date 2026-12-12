@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>F1 HUB - Fan Zone</title>
+    <meta name="description" content="The ultimate F1 fan experience — test your reactions, knowledge, and build your dream team.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- Sticky Navbar -->
+                  <nav id="global-navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-logo" aria-label="F1 Hub Home">
+        <img src="../assets/brand/f1-logo.svg" alt="F1" style="height: 0.8em; vertical-align: middle; margin-right: 8px;"><span>HUB</span>
+      </a>
+      <div class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a href="../dashboard/dashboard.html" >Dashboard</a>
+        <a href="../drivers/drivers.html" >Drivers</a>
+        <a href="../teams/teams.html" >Teams</a>
+        <a href="../circuit_explorer/index.html" >Tracks</a>
+        <a href="../strategy/strategy.html" >Strategy</a>
+        <a href="../stats/stats.html" >Stats</a>
+        <a href="../calendar/index.html" >Calendar</a>
+        <a href="../fan_zone/fanzone.html" class="active">Fan Zone</a>
+        <a href="../contact_us/contact.html" >Contact</a>
+      </div>
+    </div>
+  </nav>
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+      <div class="loader">
+          <div class="speedometer">
+              <div class="speed-dial"></div>
+              <div class="speed-needle"></div>
+              <div class="speed-center"></div>
+          </div>
+          <div class="loader-text">FAN ZONE</div>
+          <div class="loader-subtext">LOADING EXPERIENCE...</div>
+      </div>
+  </div>
+  <script>
+    window.addEventListener('load', function() {
+        const ls = document.getElementById('loading-screen');
+        if (ls) {
+            ls.classList.add('hidden');
+            setTimeout(function() {
+                if (ls.parentNode) ls.remove();
+            }, 600);
+        }
+    });
+  </script>
+  
+
+    <div id="app" class="fanzone-page">
+      <!-- HERO -->
+      <section class="fanzone-hero">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-content">
+          <h1>FAN ZONE</h1>
+          <p class="hero-subtitle">WHERE THE REAL FANS LIVE</p>
+        </div>
+      </section>
+
+      <div class="fanzone-container">
+        <!-- MODULE 1: PIT STOP REACTION TIMER -->
+        <section class="fz-module fz-entrance" id="reaction-timer">
+          <div class="fz-module-header">
+            <h2>PIT STOP REACTION TIMER</h2>
+            <p class="subtitle">TEST YOUR REFLEXES AGAINST THE GRID</p>
+          </div>
+          <div class="fz-module-body reaction-board">
+            <div class="fz-rule-note" id="rule-reaction">
+              <div class="rule-note-header">
+                <span class="rule-note-label">HOW TO PLAY</span>
+                <span class="rule-note-arrow">▾</span>
+              </div>
+              <div class="rule-note-body">
+                Wait for all five red lights to illuminate one by one. After a random delay the lights will go out — click <strong>READY</strong> the instant they do. Your reaction time is measured in milliseconds. Click before the lights go out and you'll receive a jump start penalty.
+              </div>
+            </div>
+
+            <p>Wait for the lights to go out...</p>
+            <div class="reaction-lights">
+              <div class="light"></div>
+              <div class="light"></div>
+              <div class="light"></div>
+              <div class="light"></div>
+              <div class="light"></div>
+            </div>
+            <button id="reaction-btn" class="fz-btn">READY</button>
+            <div class="reaction-results">
+              <div class="reaction-stat">
+                <span class="reaction-stat-label">YOUR TIME</span>
+                <span class="reaction-stat-value" id="reaction-time">0.000s</span>
+              </div>
+              <div class="reaction-stat">
+                <span class="reaction-stat-label">BEST TIME</span>
+                <span class="reaction-stat-value" id="reaction-best">0.000s</span>
+              </div>
+              <div class="reaction-stat">
+                <span class="reaction-stat-label">RATING</span>
+                <span class="reaction-stat-value" id="reaction-rating">-</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="fz-divider"><span class="fz-divider-diamond">◆</span></div>
+
+        <!-- MODULE 2: F1 TRIVIA QUIZ -->
+        <section class="fz-module fz-entrance" id="f1-trivia">
+          <div class="fz-module-header">
+            <h2>F1 TRIVIA CHALLENGE</h2>
+            <p class="subtitle">TEST YOUR KNOWLEDGE OF THE SPORT</p>
+          </div>
+          <div class="fz-module-body quiz-board">
+            <div class="fz-rule-note" id="rule-trivia">
+              <div class="rule-note-header">
+                <span class="rule-note-label">HOW TO PLAY</span>
+                <span class="rule-note-arrow">▾</span>
+              </div>
+              <div class="rule-note-body">
+                Ten questions covering F1 history, records, and regulations. Select your answer from the four options. Green means correct, red means incorrect. Try to score 10 out of 10!
+              </div>
+            </div>
+
+            <div class="quiz-header">
+              <span id="quiz-progress">Question 1 of 10</span>
+              <span id="quiz-score">Score: 0/0</span>
+            </div>
+            <div class="quiz-progress-bar">
+              <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+            </div>
+            
+            <div id="quiz-question-container">
+              <p class="quiz-question" id="quiz-question">Loading...</p>
+              <div class="quiz-options" id="quiz-options"></div>
+            </div>
+            
+            <div class="quiz-feedback" id="quiz-feedback" style="display: none;">
+              <p class="quiz-fact" id="quiz-fact"></p>
+              <button id="quiz-next-btn" class="fz-btn">NEXT →</button>
+            </div>
+
+            <div class="quiz-end" id="quiz-end" style="display: none;">
+              <h3>CHALLENGE COMPLETE</h3>
+              <p id="quiz-final-score"></p>
+              <button id="quiz-restart-btn" class="fz-btn">PLAY AGAIN</button>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- MODULE 4: RADIO MOMENTS -->
+        <section class="fz-module fz-entrance" id="radio-moments">
+          <div class="fz-module-header">
+            <h2>🎙️ ICONIC RADIO MOMENTS</h2>
+            <p class="subtitle">LEGENDARY TRANSMISSIONS FROM THE COCKPIT</p>
+          </div>
+          <div class="fz-module-body">
+            <div class="radio-grid" id="radio-grid"></div>
+          </div>
+        </section>
+
+        <div class="fz-divider"><span class="fz-divider-diamond">◆</span></div>
+
+        <!-- MODULE 5: APEX CHALLENGE -->
+        <section class="fz-module fz-entrance" id="apex-challenge">
+          <div class="fz-module-header">
+            <h2>APEX CHALLENGE</h2>
+            <p class="subtitle">HIT THE BRAKE MARKER AT THE PERFECT MOMENT</p>
+          </div>
+          <div class="fz-module-body apex-board">
+            <div class="apex-track">
+              <div class="apex-centre-line"></div>
+              <div class="apex-distance-markers" id="apex-distance-markers">
+                <span class="dist-marker" style="left:40%">200m</span>
+                <span class="dist-marker" style="left:50%">150m</span>
+                <span class="dist-marker" style="left:60%">100m</span>
+                <span class="dist-marker" style="left:70%">50m</span>
+              </div>
+              <div class="brake-zone">BRAKE ZONE</div>
+              <div class="apex-point">APEX</div>
+              <div class="apex-car" id="apex-car">🏎️</div>
+            </div>
+            <button id="apex-btn" class="fz-btn">BRAKE NOW</button>
+            <div class="apex-result" id="apex-result">Result: -</div>
+          </div>
+        </section>
+
+        <div class="fz-divider"><span class="fz-divider-diamond">◆</span></div>
+
+        <!-- MODULE 6: BUILD YOUR DREAM TEAM -->
+        <section class="fz-module fz-entrance" id="dream-team">
+          <div class="fz-module-header">
+            <h2>BUILD YOUR DREAM TEAM</h2>
+            <p class="subtitle">CREATE YOUR ULTIMATE 2026 LINEUP</p>
+          </div>
+          <div class="fz-module-body dream-board">
+            <div class="dream-selectors">
+              <div class="dream-select-wrap">
+                <label class="dream-select-label">DRIVER 1</label>
+                <select id="dt-driver1" class="fz-select"><option value="">SELECT DRIVER 1</option></select>
+              </div>
+              <div class="dream-select-wrap">
+                <label class="dream-select-label">DRIVER 2</label>
+                <select id="dt-driver2" class="fz-select"><option value="">SELECT DRIVER 2</option></select>
+              </div>
+              <div class="dream-select-wrap">
+                <label class="dream-select-label">CONSTRUCTOR</label>
+                <select id="dt-team" class="fz-select"><option value="">SELECT CONSTRUCTOR</option></select>
+              </div>
+            </div>
+            <div class="dream-results">
+              <p>→ COMBINED POINTS: <strong id="dt-points">0</strong></p>
+              <p>→ TEAM RATING: <strong id="dt-rating">-</strong></p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+      <footer class="global-footer">
+    <div class="footer-left">F1 HUB &copy; 2026 <span style="color: #E8002D; margin: 0 10px;">|</span> ELITE TACTICAL INTELLIGENCE</div>
+    <div class="footer-right">
+      <a href="../index.html">Home</a>
+      <a href="../dashboard/dashboard.html">Dashboard</a>
+      <a href="../drivers/drivers.html">Drivers</a>
+      <a href="../teams/teams.html">Teams</a>
+      <a href="../circuit_explorer/index.html">Tracks</a>
+      <a href="../strategy/strategy.html">Strategy</a>
+      <a href="../stats/stats.html">Stats</a>
+      <a href="../calendar/index.html">Calendar</a>
+      <a href="../fan_zone/fanzone.html">Fan Zone</a>
+      <a href="../contact_us/contact.html">Contact</a>
+    </div>
+  </footer>
+    <script src="app.js"></script>
+  </body>
+</html>
+
+
+
+
+
+
+

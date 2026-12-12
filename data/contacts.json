@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1715443200000,
+    "name": "Charles Leclerc",
+    "email": "charles@ferrari.com",
+    "phone": "+33 000000000",
+    "team": "ferrari",
+    "experience": "Excited for the new 2026 regulations and the Ferrari engine power!",
+    "timestamp": "2026-05-11 14:30:00"
+  },
+  {
+    "id": 1715443500000,
+    "name": "Lewis Hamilton",
+    "email": "lewis@ferrari.com",
+    "phone": "+44 111222333",
+    "team": "ferrari",
+    "experience": "Ready to bring the championship back to Maranello.",
+    "timestamp": "2026-05-11 14:35:00"
+  }
+]
